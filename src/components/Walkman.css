@@ -1,0 +1,383 @@
+@import url('https://fonts.googleapis.com/css2?family=Michroma&family=Roboto+Mono:wght@400;700&family=Caveat:wght@700&display=swap');
+
+
+.viewport {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+  position: relative;
+}
+
+.walkman-case-sony {
+  z-index: 10;
+  
+
+  width: 820px;
+  height: 800px; 
+  
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(255,255,255,0.15) 0%, rgba(0,0,0,0) 60%),
+    linear-gradient(165deg, #355391 0%, #243a6e 40%, #1a2a52 100%);
+  border-radius: 14px;
+  display: flex;
+  box-shadow: 
+    0 60px 120px rgba(0,0,0,0.9), 
+    0 15px 35px rgba(0,0,0,0.7),
+    inset 1px 1px 2px rgba(255,255,255,0.3), 
+    inset -2px -2px 5px rgba(0,0,0,0.8);
+  border-top: 1px solid rgba(255,255,255,0.2);
+  border-bottom: 2px solid rgba(0,0,0,0.6);
+  position: relative;
+  transform: rotateX(2deg);
+
+  overflow: hidden; 
+}
+
+.silver-panel-left {
+  width: 85px;
+  height: 100%;
+  background: 
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 3px),
+    linear-gradient(90deg, #c0c0c0 0%, #e6e6e6 30%, #a0a0a0 85%, #707070 100%);
+  border-radius: 12px 0 0 12px;
+  border-right: 1px solid rgba(0,0,0,0.8);
+  border-left: 1px solid rgba(255,255,255,0.2);
+  box-shadow: inset -2px 0 5px rgba(0,0,0,0.2);
+  display: flex;
+  justify-content: center;
+  padding-top: 80px;
+}
+
+.side-button-group { display: flex; flex-direction: column; gap: 25px; }
+
+.side-button {
+  width: 50px;
+  background: linear-gradient(180deg, #555, #222);
+  border-radius: 4px;
+  box-shadow: 0 3px 5px rgba(0,0,0,0.7), inset 0 1px 1px rgba(255,255,255,0.3), inset 0 -1px 1px rgba(0,0,0,0.5);
+  border: 1px solid #111;
+}
+
+.vol-slider { height: 60px; background: linear-gradient(180deg, #444, #222 40%, #111); position: relative; }
+.vol-slider::after { content: ''; position: absolute; top: 20%; left: 5%; width: 90%; height: 15px; background: linear-gradient(to bottom, #888, #333); border-radius: 2px; box-shadow: 0 2px 3px #000; }
+.tone-switch { height: 25px; }
+
+.main-blue-body {
+  flex: 1;
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.02) 0%, transparent 100%);
+}
+
+.sony-branding { display: flex; flex-direction: column; margin-bottom: 25px; text-shadow: -1px -1px 1px rgba(0,0,0,0.9), 1px 1px 1px rgba(255,255,255,0.15); }
+.logo-text { font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: 900; color: #e0e0e0; font-size: 30px; letter-spacing: -0.5px; }
+.model-text { color: #a0aec0; font-size: 10px; letter-spacing: 1.8px; font-weight: 700; text-transform: uppercase; }
+
+.cassette-door {
+  flex: 1;
+  background: #080808;
+  border: 14px solid #203359;
+  border-bottom-color: #182845;
+  border-right-color: #182845;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    inset 0 0 80px rgba(0,0,0,1),
+    inset 2px 2px 5px rgba(255,255,255,0.05),
+    0 5px 10px rgba(0,0,0,0.5),
+    0 1px 1px rgba(255,255,255,0.1);
+}
+
+.glass-window {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cassette-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 15px 30px rgba(0,0,0,0.8));
+}
+
+.quill-handwriting {
+  font-family: 'Caveat', cursive;
+  fill: #1a3b5c; 
+  font-size: 36px;
+  font-weight: bold;
+}
+
+.spinning-realistic { animation: rotateRealistic 3.5s linear infinite; }
+@keyframes rotateRealistic { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.spinning-fast-fwd { animation: rotateFastFwd 0.15s linear infinite; }
+@keyframes rotateFastFwd { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.spinning-fast-rev { animation: rotateFastRev 0.15s linear infinite; }
+@keyframes rotateFastRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+.controls-wrapper-realistic { margin-top: 30px; padding: 5px; background: rgba(0,0,0,0.2); border-radius: 8px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.4), 0 1px 1px rgba(255,255,255,0.1); }
+.hot-line-btn-top { width: 65px; height: 22px; background: linear-gradient(to bottom, #ff8c00, #e65100 60%, #bf360c); border-radius: 8px 8px 0 0; margin-bottom: -4px; z-index: 5; box-shadow: inset 0 3px 3px rgba(255,255,255,0.4), inset 0 -2px 4px rgba(0,0,0,0.5), 0 -4px 8px rgba(0,0,0,0.6); border: 1px solid #a84400; position: relative; }
+.hot-line-btn-top::after { content: ''; position: absolute; top: 4px; left: 4px; right: 4px; height: 4px; background: linear-gradient(to right, rgba(255,255,255,0.1), rgba(255,255,255,0.5), rgba(255,255,255,0.1)); border-radius: 4px; }
+
+/* ========================================= */
+/* SISTEMA DE MINIMIZAR O WALKMAN            */
+/* ========================================= */
+
+.walkman-wrapper {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 15px;
+  transition: all 0.4s ease-in-out;
+  
+
+  zoom: 0.65; 
+}
+
+
+@keyframes blink-text {
+  0%, 100% { opacity: 1; text-shadow: 0 0 10px #ff8c00, 0 0 20px #ff8c00; }
+  50% { opacity: 0.5; text-shadow: 0 0 2px #ff8c00; }
+}
+
+
+.walkman-top-controls {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.info-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #ff8c00;
+  background: rgba(15, 10, 5, 0.9);
+  color: #ff8c00;
+  font-family: 'Michroma', sans-serif;
+  font-size: 1.25rem;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(255, 140, 0, 0.5), inset 0 0 8px rgba(255, 140, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.info-btn:hover {
+  background: rgba(255, 140, 0, 0.2);
+  color: #fff;
+  box-shadow: 0 0 18px rgba(255, 140, 0, 0.8), inset 0 0 10px rgba(255, 140, 0, 0.4);
+}
+
+.toggle-walkman-btn {
+  background: rgba(15, 10, 5, 0.9);
+  color: #ff8c00;
+  font-family: 'Michroma', sans-serif;
+  
+  font-size: 2rem; 
+  
+  padding: 20px 50px; 
+  
+  border: 2px solid #ff8c00; 
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255, 140, 0, 0.5), inset 0 0 10px rgba(255, 140, 0, 0.2); 
+  transition: all 0.3s ease;
+  letter-spacing: 3px; 
+  animation: blink-text 2s infinite; 
+  clip-path: polygon(5% 0, 100% 0, 95% 100%, 0% 100%);
+  text-transform: uppercase;
+}
+
+/* Efeito ao passar o mouse */
+.toggle-walkman-btn:hover {
+  background: rgba(255, 140, 0, 0.2); 
+  color: #fff; 
+  box-shadow: 0 0 25px rgba(255, 140, 0, 0.9), inset 0 0 10px rgba(255, 140, 0, 0.5);
+  animation: none; 
+  text-shadow: 0 0 15px #ff8c00;
+}
+
+.info-btn:active,
+.toggle-walkman-btn:active {
+  transform: translateY(2px); /* Desce um pouco */
+  box-shadow: 0 0 5px rgba(255, 140, 0, 0.4), inset 0 0 15px rgba(0, 0, 0, 0.8);
+}
+
+/* Efeito de "Pressionado" (Active) */
+.toggle-walkman-btn:active {
+  transform: translateY(2px); /* Desce um pouco */
+  box-shadow: 0 0 5px rgba(255, 140, 0, 0.4), inset 0 0 15px rgba(0, 0, 0, 0.8);
+}
+
+
+.walkman-wrapper.minimized .viewport {
+  display: none;
+}
+
+.walkman-disclaimer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  padding: 1rem;
+}
+
+.walkman-disclaimer {
+  background: rgba(10, 10, 15, 0.95);
+  border: 1px solid rgba(255, 140, 0, 0.6);
+  border-radius: 14px;
+  box-shadow: 0 0 30px rgba(255, 140, 0, 0.45);
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 25px 25px 20px 25px;
+  position: relative;
+}
+
+.disclaimer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  font-family: 'Michroma', sans-serif;
+  font-size: 1.1rem;
+  color: #ff8c00;
+  text-transform: uppercase;
+}
+
+.disclaimer-close {
+  background: transparent;
+  border: 1px solid rgba(255, 140, 0, 0.7);
+  color: #ff8c00;
+  font-size: 1.4rem;
+  line-height: 1;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.disclaimer-close:hover {
+  background: rgba(255, 140, 0, 0.15);
+  box-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+}
+
+.disclaimer-body {
+  color: #dcdcdc;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.disclaimer-body p {
+  margin: 8px 0;
+}
+
+.disclaimer-ok {
+  background: rgba(255, 140, 0, 0.9);
+  border: 1px solid rgba(255, 140, 0, 1);
+  color: #111;
+  font-family: 'Michroma', sans-serif;
+  font-weight: bold;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-block;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.disclaimer-ok:hover {
+  background: rgba(255, 140, 0, 1);
+  box-shadow: 0 0 12px rgba(255, 140, 0, 0.7);
+}
+
+
+@media (max-width: 768px) {
+  .walkman-wrapper {
+    zoom: 0.6; /* 🎛️ CONTROLE DE TAMANHO SÓ PARA O CELULAR */
+    bottom: 10px;
+    right: 10px;
+  }
+}
+
+/* ========================================= */
+/* EFEITO DISCOTECA INTERNA (RGB MODE)       */
+/* ========================================= */
+
+
+@keyframes disco-party {
+  0%   { box-shadow: inset 0 0 80px rgba(255, 0, 0, 0.7); }    
+  20%  { box-shadow: inset 0 0 80px rgba(0, 255, 0, 0.7); }    
+  40%  { box-shadow: inset 0 0 80px rgba(0, 0, 255, 0.7); }    
+  60%  { box-shadow: inset 0 0 80px rgba(255, 255, 0, 0.7); }  
+  80%  { box-shadow: inset 0 0 80px rgba(255, 0, 255, 0.7); }  
+  100% { box-shadow: inset 0 0 80px rgba(0, 255, 255, 0.7); }  
+}
+
+
+.lights-on .cassette-door {
+  background: #000; 
+  border-color: #444;
+  animation: disco-party 1.5s infinite alternate linear; 
+  transition: all 0.3s ease;
+}
+
+
+.lights-on .spinning-realistic,
+.lights-on .spinning-fast-fwd,
+.lights-on .spinning-fast-rev {
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+}
+
+
+.lights-on .glass-window::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  filter: blur(15px);
+  opacity: 0.6;
+  
+  animation: blink-text 0.5s infinite; 
+}
+
+
+.lights-on .vol-slider {
+  background: #fff;
+  box-shadow: 0 0 20px #fff, 0 0 40px #ff00ff;
+  border-color: #fff;
+  animation: blink-text 0.3s infinite;
+}
